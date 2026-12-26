@@ -1,0 +1,214 @@
+
+/* =================================
+   BUTTIFULL ADMIN - DESIGN SYSTEM
+   ================================= */
+
+:root {
+  --bg: #10100f;
+  --panel: #1b1a16;
+  --panel-light: #242117;
+  --gold: #e8bd57;
+  --gold-dark: #a77c2d;
+  --text: #f5edda;
+  --muted: #a99a78;
+  --border: #514329;
+  --danger: #a83e3e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at top, #302714 0%, transparent 55%),
+    var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+
+header {
+  padding: 38px 20px;
+  text-align: center;
+  background: linear-gradient(180deg, #211d12, #191710);
+  border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+  margin: 0;
+  color: var(--gold);
+  font-size: clamp(30px, 6vw, 48px);
+  letter-spacing: 8px;
+  text-shadow: 0 0 25px #e8bd5740;
+}
+
+header p {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+
+/* MAIN */
+
+main {
+  width: min(850px, 100%);
+  margin: 45px auto;
+  padding: 0 18px;
+}
+
+/* PANELS */
+
+.panel {
+  background: linear-gradient(145deg, #211f18, #181712);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 25px;
+  margin-bottom: 24px;
+  box-shadow: 0 12px 35px #00000030;
+}
+
+.panel h2 {
+  color: var(--gold);
+  margin-top: 0;
+}
+
+/* INPUTS */
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #10100f;
+  color: white;
+  outline: none;
+  transition: border 0.2s;
+}
+
+input:focus {
+  border-color: var(--gold);
+}
+
+/* BUTTONS */
+
+button {
+  padding: 12px 17px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #edca75, #bd8d37);
+  color: #17130b;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.delete {
+  background: var(--danger);
+  color: white;
+}
+
+/* PERSON CARDS */
+
+.person {
+  padding: 18px;
+  margin-top: 14px;
+  background: var(--panel-light);
+  border: 1px solid #49412e;
+  border-radius: 12px;
+  transition: border 0.2s, transform 0.2s;
+}
+
+.person:hover {
+  border-color: var(--gold-dark);
+  transform: translateY(-2px);
+}
+
+.person-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.score {
+  color: var(--gold);
+  font-size: 23px;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+/* SCORE BAR */
+
+.bar {
+  height: 9px;
+  margin: 15px 0;
+  background: #39352b;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  background: linear-gradient(90deg, #9b702a, #ffdb78);
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+
+/* ACTIONS */
+
+.actions {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+/* EMPTY STATE */
+
+.empty {
+  padding: 35px 15px;
+  text-align: center;
+  color: var(--muted);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 35px 15px;
+  text-align: center;
+  color: #766d59;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+/* MOBILE */
+
+@media (max-width: 550px) {
+  main {
+    margin: 25px auto;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+
+  .person-top {
+    align-items: flex-start;
+  }
+}
