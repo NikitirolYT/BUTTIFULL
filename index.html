@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BUTTIFULL ADMIN</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #10100f;
+      color: #f5edda;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      padding: 28px 20px;
+      text-align: center;
+      border-bottom: 1px solid #514329;
+      background: #191710;
+    }
+
+    h1 {
+      color: #e8bd57;
+      letter-spacing: 5px;
+      margin: 0;
+      font-size: 32px;
+    }
+
+    header p {
+      color: #a99a78;
+      letter-spacing: 3px;
+      font-size: 11px;
+    }
+
+    main {
+      max-width: 850px;
+      margin: 40px auto;
+      padding: 0 18px;
+    }
+
+    .panel {
+      background: #1b1a16;
+      border: 1px solid #514329;
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+
+    h2 { color: #e8bd57; }
+
+    input, button {
+      font: inherit;
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    input {
+      background: #10100f;
+      color: white;
+      border: 1px solid #625234;
+      width: 100%;
+      margin-bottom: 12px;
+    }
+
+    button {
+      background: #c99d42;
+      color: #17130b;
+      border: 0;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover { background: #edc86f; }
+
+    .person {
+      padding: 15px;
+      border: 1px solid #403a2b;
+      border-radius: 10px;
+      margin-top: 12px;
+      background: #222018;
+    }
+
+    .person-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .score {
+      color: #e8bd57;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .bar {
+      height: 8px;
+      background: #39352b;
+      border-radius: 10px;
+      margin: 12px 0;
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      background: #d6aa4c;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .delete {
+      background: #8d3939;
+      color: white;
+    }
+
+    .empty {
+      color: #99917e;
+      text-align: center;
+      padding: 25px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #766d59;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>BUTTIFULL</h1>
+  <p>OFFICIAL BUTTIFUL ADMINISTRATION</p>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>👑 Buttiful Database</h2>
+    <p>Die offizielle Liste aller bewerteten Personen.</p>
+    <div id="people">
+      <div class="empty">Datenbank wird geladen ...</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>➕ Person hinzufügen</h2>
+    <input id="personName" placeholder="Name der Person">
+    <button onclick="addPerson()">Person hinzufügen</button>
+  </section>
+</main>
+
+<footer>
+  BUTTIFULL ADMINISTRATION © 2026
+  <br>AUTHORIZED BY THE BUTTIFUL ADMIN
+</footer>
+
+<script>
+  // Supabase wird im nächsten Schritt verbunden.
+  // Noch keine echten Datenbankzugriffe!
+
+  let people = [];
+
+  function render() {
+    const container = document.getElementById("people");
+
+    if (people.length === 0) {
+      container.innerHTML =
+        '<div class="empty">Noch keine Personen vorhanden.</div>';
+      return;
+    }
+
+    container.innerHTML = "";
+
+    people.forEach((person, index) => {
+      const card = document.createElement("div");
+      card.className = "person";
+
+      const top = document.createElement("div");
+      top.className = "person-top";
+
+      const name = document.createElement("strong");
+      name.textContent = person.name;
+
+      const score = document.createElement("span");
+      score.className = "score";
+      score.textContent = person.score + "%";
+
+      top.append(name, score);
+
+      const bar = document.createElement("div");
+      bar.className = "bar";
+
+      const fill = document.createElement("div");
+      fill.className = "fill";
+      fill.style.width = person.score + "%";
+      bar.append(fill);
+
+      const actions = document.createElement("div");
+      actions.className = "actions";
+
+      const edit = document.createElement("button");
+      edit.textContent = "Score ändern";
+      edit.onclick = () => {
+        const value = prompt("Neuer Buttiful Score (0–100):", person.score);
+        if (value === null || value.trim() === "") return;
+        const number = Number(value);
+        if (!Number.isInteger(number) || number < 0 || number > 100) {
+          alert("Bitte eine ganze Zahl zwischen 0 und 100 eingeben.");
+          return;
+        }
+        people[index].score = number;
+        render();
+      };
+
+      const remove = document.createElement("button");
+      remove.textContent = "Entfernen";
+      remove.className = "delete";
+      remove.onclick = () => {
+        if (confirm(person.name + " wirklich entfernen?")) {
+          people.splice(index, 1);
+          render();
+        }
+      };
+
+      actions.append(edit, remove);
+      card.append(top, bar, actions);
+      container.append(card);
+    });
+  }
+
+  function addPerson() {
+    const input = document.getElementById("personName");
+    const name = input.value.trim();
+
+    if (!name) return alert("Bitte einen Namen eingeben!");
+
+    if (people.some(p => p.name.toLowerCase() === name.toLowerCase())) {
+      return alert("Diese Person existiert bereits!");
+    }
+
+    people.push({ name, score: 0 });
+    input.value = "";
+    render();
+  }
+
+  render();
+</script>
+
+</body>
+</html>
